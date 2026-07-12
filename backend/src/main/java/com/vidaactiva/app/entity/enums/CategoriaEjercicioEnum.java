@@ -1,0 +1,25 @@
+package com.vidaactiva.app.entity.enums;
+
+/** Agrupa los ejercicios segun el contexto/objetivo, siguiendo el catalogo funcional de la app. */
+public enum CategoriaEjercicioEnum {
+    SIN_EQUIPO_ESTIRAMIENTOS,
+    SIN_EQUIPO_CAMINATA_EN_CASA,
+    SIN_EQUIPO_SENTARSE_LEVANTARSE,
+    SIN_EQUIPO_MOVILIDAD,
+    SIN_EQUIPO_RESPIRACION,
+    SIN_EQUIPO_EQUILIBRIO,
+    BANDAS_PIERNAS,
+    BANDAS_GLUTEOS,
+    BANDAS_ESPALDA,
+    BANDAS_BRAZOS,
+    MANCUERNAS_LIGERAS,
+    MANCUERNAS_PESO_PROGRESIVO,
+    SILLA_ADULTO_MAYOR,
+    OFICINA_SENTADO,
+    DESCANSO_ACTIVO,
+    OJOS_20_20_20,
+    MANOS_TUNEL_CARPIANO,
+    CUELLO_MOVILIDAD_CERVICAL,
+    MANDIBULA_BRUXISMO,
+    ANTES_DE_DORMIR_RELAJACION
+}

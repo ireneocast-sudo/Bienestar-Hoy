@@ -1,0 +1,62 @@
+spring:
+  application:
+    name: vida-activa-backend
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  jackson:
+    default-property-inclusion: non_null
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:cambia-este-secreto-en-produccion-por-uno-largo-y-aleatorio-32b}
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24 horas
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+# Perfil de desarrollo local: base H2 en memoria, no requiere instalar PostgreSQL.
+spring:
+  config:
+    activate:
+      on-profile: dev
+  datasource:
+    url: jdbc:h2:mem:vidaactiva;MODE=PostgreSQL
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+---
+# Perfil de produccion: PostgreSQL real, configurado por variables de entorno.
+spring:
+  config:
+    activate:
+      on-profile: prod
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:vidaactiva}
+    username: ${DB_USER:vidaactiva}
+    password: ${DB_PASSWORD:vidaactiva}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      # NOTA: para produccion real se recomienda migrar a Flyway/Liquibase y usar
+      # ddl-auto: validate. Se deja "update" para simplificar el arranque inicial.
+      ddl-auto: update
+    show-sql: false

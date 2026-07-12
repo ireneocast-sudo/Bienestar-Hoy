@@ -1,0 +1,14 @@
+package com.vidaactiva.app.entity.enums;
+
+public enum TipoObjetivo {
+    PERDER_PESO,
+    TONIFICAR_ABDOMEN,
+    TONIFICAR_PIERNAS,
+    MEJORAR_POSTURA,
+    DISMINUIR_DOLOR_ESPALDA,
+    REDUCIR_ESTRES,
+    DORMIR_MEJOR,
+    TENER_MAS_ENERGIA,
+    MEJORAR_MOVILIDAD,
+    CREAR_HABITO_EJERCICIO
+}

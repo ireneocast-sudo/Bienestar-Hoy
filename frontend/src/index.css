@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html {
+  /* Base de 17px: texto comodo de leer para adultos mayores y principiantes,
+     sin llegar a un tamano que rompa el layout. Todo el resto usa rem. */
+  font-size: 17px;
+}
+
+body {
+  @apply font-body bg-sage-50 text-ink antialiased;
+}
+
+.dark body {
+  @apply bg-sage-900 text-sage-50;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+/* Foco de teclado siempre visible: accesibilidad primero */
+:focus-visible {
+  outline: 3px solid theme('colors.slateblue.500');
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+
+/* Botones grandes y con buen contraste, como pide el brief para adultos mayores */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl2 px-6 py-3.5 text-base font-semibold
+         transition-transform duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-primary {
+  @apply btn bg-sage-500 text-white hover:bg-sage-600 shadow-soft;
+}
+
+.btn-secondary {
+  @apply btn bg-white text-sage-700 border-2 border-sage-200 hover:border-sage-400;
+}
+
+.dark .btn-secondary {
+  @apply bg-sage-800 text-sage-50 border-sage-700 hover:border-sage-500;
+}
+
+.card {
+  @apply bg-white dark:bg-sage-800 rounded-xl3 shadow-soft p-6;
+}
+
+.input {
+  @apply w-full rounded-xl2 border-2 border-sage-200 bg-white px-4 py-3 text-base
+         focus:border-slateblue-400 dark:bg-sage-800 dark:border-sage-700;
+}
+
+.label {
+  @apply block text-sm font-semibold text-sage-700 dark:text-sage-200 mb-1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
